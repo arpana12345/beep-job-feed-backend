@@ -1,0 +1,8 @@
+- `normalize_city` matched aliases case-sensitively; it now strips whitespace and uses case-folded aliases.
+- `min_years` selected the last number in ranges; it now selects the first (lowest) number.
+- `dedupe` compared raw values; it now compares normalized, case-insensitive company/title/city keys.
+- Fresher eligibility now correctly includes `0-2 yrs` and `1-3 years` because the minimum is used.
+- Added `search()` with city aliases, case-insensitive title matching, fresher filtering, and newest-first sorting.
+- Added a FastAPI `GET /jobs` endpoint; query parameter `q` maps to `role_contains`.
+- Added `/health` for a simple service check.
+- No tests were modified to work around the bugs; the supplied job data was retained.
